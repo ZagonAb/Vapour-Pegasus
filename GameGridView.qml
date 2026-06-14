@@ -13,6 +13,9 @@ GridView {
     property string currentView: "home"
     property var themeRoot: null
 
+    property string cardImageSource: "background"
+    property bool logoOverlayVisible: true
+
     signal gameChanged(var game)
     signal letterIndexRequested()
     signal filterValidationRequested()
@@ -134,12 +137,22 @@ GridView {
         }
 
         property string imageSource: {
-            if (modelData.assets.background && modelData.assets.background !== "") {
-                return modelData.assets.background
-            } else if (modelData.assets.screenshot && modelData.assets.screenshot !== "") {
-                return modelData.assets.screenshot
+            var src = gameGridView.cardImageSource
+            if (src === "boxFront") {
+                if (modelData.assets.boxFront && modelData.assets.boxFront !== "")
+                    return modelData.assets.boxFront
+            } else if (src === "screenshot") {
+                if (modelData.assets.screenshot && modelData.assets.screenshot !== "")
+                    return modelData.assets.screenshot
+            } else if (src === "logo") {
+                if (modelData.assets.logo && modelData.assets.logo !== "")
+                    return modelData.assets.logo
             }
-            return ""
+            if (modelData.assets.background && modelData.assets.background !== "")
+                return modelData.assets.background
+                if (modelData.assets.screenshot && modelData.assets.screenshot !== "")
+                    return modelData.assets.screenshot
+                    return ""
         }
 
         Item {
@@ -194,13 +207,13 @@ GridView {
                         Image {
                             id: logoOverlay
                             anchors.centerIn: parent
-                            width: Math.min(implicitWidth, parent.width * 0.9)
-                            height: Math.min(implicitHeight, parent.height * 0.9)
+                            width: Math.min(implicitWidth, parent.width * 1.1)
+                            height: Math.min(implicitHeight, parent.height * 1.1)
                             source: modelData.assets.logo || ""
                             fillMode: Image.PreserveAspectFit
                             asynchronous: true
                             mipmap: true
-                            visible: status === Image.Ready
+                            visible: gameGridView.logoOverlayVisible && status === Image.Ready
 
                             layer.enabled: true
                             layer.effect: DropShadow {
@@ -221,7 +234,7 @@ GridView {
                             color: "#FFFFFF"
                             style: Text.Outline
                             styleColor: "#000000"
-                            visible: logoOverlay.status !== Image.Ready || logoOverlay.source === ""
+                            visible: logoOverlay.status !== Image.Ready
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap

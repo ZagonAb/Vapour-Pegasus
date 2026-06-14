@@ -12,6 +12,8 @@ ListView {
     property var detailsViewRef: null
     property string currentView: "home"
     property var themeRoot: null
+    property string cardImageSource: "background"
+    property bool   logoOverlayVisible: true
 
     signal gameChanged(var game)
     signal letterIndexRequested()
@@ -130,12 +132,22 @@ ListView {
         }
 
         property string imageSource: {
-            if (modelData.assets.background && modelData.assets.background !== "") {
-                return modelData.assets.background
-            } else if (modelData.assets.screenshot && modelData.assets.screenshot !== "") {
-                return modelData.assets.screenshot
+            var src = gameListView.cardImageSource
+            if (src === "boxFront") {
+                if (modelData.assets.boxFront && modelData.assets.boxFront !== "")
+                    return modelData.assets.boxFront
+            } else if (src === "screenshot") {
+                if (modelData.assets.screenshot && modelData.assets.screenshot !== "")
+                    return modelData.assets.screenshot
+            } else if (src === "logo") {
+                if (modelData.assets.logo && modelData.assets.logo !== "")
+                    return modelData.assets.logo
             }
-            return ""
+            if (modelData.assets.background && modelData.assets.background !== "")
+                return modelData.assets.background
+                if (modelData.assets.screenshot && modelData.assets.screenshot !== "")
+                    return modelData.assets.screenshot
+                    return ""
         }
 
         Item {
@@ -169,19 +181,19 @@ ListView {
 
                 Item {
                     anchors.centerIn: parent
-                    width: parent.width * 0.8
+                    width: parent.width * 0.85
                     height: parent.height * 0.5
 
                     Image {
                         id: logoOverlay
                         anchors.centerIn: parent
-                        width: parent.width * 0.9
+                        width: parent.width * 1.1
                         height: parent.height * 0.8
                         source: modelData.assets.logo || ""
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
                         mipmap: true
-                        visible: status === Image.Ready
+                        visible: gameListView.logoOverlayVisible && status === Image.Ready
                     }
 
                     Text {

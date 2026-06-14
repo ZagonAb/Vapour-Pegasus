@@ -26,6 +26,10 @@ FocusScope {
     readonly property bool isGridViewMode: viewToggleButton.isGridView
     property bool videoHasBeenStarted: false
 
+    property string cardImageSource: api.memory.has("cardImageSource") ? api.memory.get("cardImageSource") : "background"
+    property bool logoOverlayVisible: api.memory.has("logoOverlayVisible") ? (api.memory.get("logoOverlayVisible") === true || api.memory.get("logoOverlayVisible") === "true") : true
+
+
     SoundEffects {
         id: soundManager
     }
@@ -378,6 +382,7 @@ FocusScope {
                 }
             }
         }
+
     }
 
     DetailsView {
@@ -498,23 +503,34 @@ FocusScope {
                 }
             }
 
-            Image {
-                id: pegasusLogo
-                source: "assets/icons/pegasus.png"
-                width: vpx(32)
-                height: vpx(32)
-                fillMode: Image.PreserveAspectFit
+            Item {
+                id: pegasusLogoButton
+                width: vpx(36)
+                height: vpx(36)
                 anchors.verticalCenter: parent.verticalCenter
-                asynchronous: true
-                mipmap: true
-                layer.enabled: true
-                layer.effect: DropShadow {
-                    horizontalOffset: 0
-                    verticalOffset: 0
-                    radius: vpx(12)
-                    samples: 25
-                    color: "#80000000"
-                    spread: 0.3
+
+                Image {
+                    id: pegasusLogo
+                    anchors.fill: parent
+                    source: "assets/icons/pegasus.png"
+                    fillMode: Image.PreserveAspectFit
+                    asynchronous: true
+                    mipmap: true
+                    opacity: configLoader.active ? 0.6 : 1.0
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
+                    layer.enabled: true
+                    layer.effect: DropShadow {
+                        horizontalOffset: 0; verticalOffset: 0
+                        radius: vpx(12); samples: 25
+                        color: "#80000000"; spread: 0.3
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: configLoader.active = !configLoader.active
                 }
             }
 
@@ -808,6 +824,8 @@ FocusScope {
                 detailsViewRef: detailsViewComponent
                 currentView: root.currentView
                 themeRoot: root
+                cardImageSource: root.cardImageSource
+                logoOverlayVisible: root.logoOverlayVisible
 
                 onGameChanged: {
                     root.currentGame = game
@@ -838,6 +856,8 @@ FocusScope {
                 detailsViewRef: detailsViewComponent
                 currentView: root.currentView
                 themeRoot: root
+                cardImageSource: root.cardImageSource
+                logoOverlayVisible: root.logoOverlayVisible
 
                 property int columns: 7
                 property real aspectRatio: 1.5
@@ -1385,6 +1405,20 @@ FocusScope {
                     color: "#CCCCCC"
                 }
             }
+        }
+    }
+
+    Loader {
+        id: configLoader
+        anchors.fill: parent
+        z: 500
+        active: false
+        sourceComponent: ConfigTheme {
+            themeRoot: root
+            isGridViewMode: root.isGridViewMode
+            onCardImageSourceChanged2: function(val) { root.cardImageSource = val }
+            onLogoOverlayVisibleChanged2: function(val) { root.logoOverlayVisible = val }
+            onCloseRequested: function() { configLoader.active = false }
         }
     }
 
