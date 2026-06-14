@@ -1,4 +1,5 @@
 import QtQuick 2.15
+import QtGraphicalEffects 1.15
 import "qrc:/qmlutils" as PegasusUtils
 import "utils.js" as Utils
 
@@ -130,6 +131,16 @@ Item {
                 Behavior on opacity {
                     NumberAnimation { duration: 300 }
                 }
+
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: vpx(2)
+                    radius: vpx(8)
+                    samples: 17
+                    color: "#CC000000"
+                    spread: 0.1
+                }
             }
 
             Row {
@@ -147,8 +158,17 @@ Item {
                     Utils.getCollectionName(currentGame) : ""
                     font.pixelSize: vpx(16)
                     font.family: global.fonts.sans
-                    color: "#AAAAAA"
+                    color: "white"
                     anchors.verticalCenter: parent.verticalCenter
+                    layer.enabled: true
+                    layer.effect: DropShadow {
+                        horizontalOffset: 0
+                        verticalOffset: vpx(1)
+                        radius: vpx(6)
+                        samples: 13
+                        color: "#CC000000"
+                        spread: 0.1
+                    }
                 }
 
                 Rectangle {
@@ -181,6 +201,15 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             asynchronous: true
                             mipmap: true
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
                     }
 
@@ -194,6 +223,15 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             asynchronous: true
                             mipmap: true
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
                     }
 
@@ -207,6 +245,15 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             asynchronous: true
                             mipmap: true
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
                     }
                 }
@@ -252,6 +299,15 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             asynchronous: true
                             mipmap: true
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
                     }
 
@@ -267,6 +323,15 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             asynchronous: true
                             mipmap: true
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
 
                         Text {
@@ -276,6 +341,15 @@ Item {
                             color: "#AAAAAA"
                             verticalAlignment: Text.AlignVCenter
                             height: parent.height
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: vpx(1)
+                                radius: vpx(6)
+                                samples: 13
+                                color: "#CC000000"
+                                spread: 0.1
+                            }
                         }
                     }
                 }

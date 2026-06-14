@@ -575,6 +575,15 @@ FocusScope {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 asynchronous: true
                 mipmap: true
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: vpx(1)
+                    radius: vpx(6)
+                    samples: 13
+                    color: "#CC000000"
+                    spread: 0.1
+                }
             }
         }
 
@@ -587,6 +596,15 @@ FocusScope {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 asynchronous: true
                 mipmap: true
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: vpx(1)
+                    radius: vpx(6)
+                    samples: 13
+                    color: "#CC000000"
+                    spread: 0.1
+                }
             }
         }
 
@@ -676,6 +694,15 @@ FocusScope {
                     color: "white"
                     verticalAlignment: Text.AlignVCenter
                     height: parent.height
+                    layer.enabled: true
+                    layer.effect: DropShadow {
+                        horizontalOffset: 0
+                        verticalOffset: vpx(1)
+                        radius: vpx(6)
+                        samples: 13
+                        color: "#CC000000"
+                        spread: 0.1
+                    }
                 }
 
                 Text {
@@ -686,6 +713,15 @@ FocusScope {
                     visible: currentGame && currentGame.releaseYear > 0
                     verticalAlignment: Text.AlignVCenter
                     height: parent.height
+                    layer.enabled: true
+                    layer.effect: DropShadow {
+                        horizontalOffset: 0
+                        verticalOffset: vpx(1)
+                        radius: vpx(6)
+                        samples: 13
+                        color: "#CC000000"
+                        spread: 0.1
+                    }
                 }
 
                 Row {
