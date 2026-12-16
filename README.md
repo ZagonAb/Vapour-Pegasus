@@ -4,9 +4,9 @@
 
 - Inspired by the visual and navigation experience offered by the ![Vapour](https://github.com/davidkgriggs/Vapour/tree/main) theme for playnite.
 
-![screen](https://github.com/ZagonAb/Vapour-Pegasus/blob/6ca16d65f4aecfe878e5a1c2715e21fe9a6cb500/.meta/screenshots/screen0.png)
+![screen](https://github.com/ZagonAb/Vapour-Pegasus/blob/064d125c5a023702ae61d320a3b391d6fc55bcf5/.meta/screenshots/screen0.png)
 
-![screen](https://github.com/ZagonAb/Vapour-Pegasus/blob/6ca16d65f4aecfe878e5a1c2715e21fe9a6cb500/.meta/screenshots/screen1.png)
+![screen](https://github.com/ZagonAb/Vapour-Pegasus/blob/064d125c5a023702ae61d320a3b391d6fc55bcf5/.meta/screenshots/screen1.png)
 
 ----
 
