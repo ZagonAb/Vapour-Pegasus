@@ -1,8 +1,23 @@
+// Vapour Pegasus
+// Copyright (C) 2026 Gonzalo Abbate
+//
+// Inspired by Vapour (Playnite) by davidkgriggs, MIT License.
+// https://github.com/davidkgriggs/Vapour
+//
+// Licensed under Creative Commons
+// Attribution-NonCommercial-ShareAlike 4.0 International.
+//
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
 import QtQuick 2.15
 
 Item {
     id: infoRow
 
+    readonly property string uiFont: themeRoot ? themeRoot.fontFamily : global.fonts.sans
+    readonly property int uiWeight: themeRoot ? themeRoot.fontWeightValue : Font.Normal
+    readonly property int uiWeightEmphasis: themeRoot ? themeRoot.fontWeightEmphasis : Font.Bold
+    readonly property real uiScaleSmall: themeRoot ? themeRoot.fontScaleSmall : 1.0
+    property var themeRoot: null
     property string label: ""
     property string value: ""
     property int valueFontSize: vpx(16)
@@ -22,8 +37,9 @@ Item {
         Text {
             id: labelText
             text: label
-            font.pixelSize: vpx(14)
-            font.family: global.fonts.sans
+            font.pixelSize: vpx(14 * infoRow.uiScaleSmall)
+            font.family: infoRow.uiFont
+            font.weight: infoRow.uiWeight
             color: "#9099a1"
             width: parent.width
             elide: Text.ElideRight
@@ -32,9 +48,9 @@ Item {
         Text {
             id: valueText
             text: value
-            font.pixelSize: valueFontSize
-            font.family: global.fonts.sans
-            font.bold: valueBold
+            font.pixelSize: valueFontSize * infoRow.uiScaleSmall
+            font.family: infoRow.uiFont
+            font.weight: valueBold ? infoRow.uiWeightEmphasis : infoRow.uiWeight
             color: "#FFFFFF"
             width: parent.width
             wrapMode: Text.WordWrap
@@ -51,4 +67,3 @@ Item {
         visible: showDivider
     }
 }
-

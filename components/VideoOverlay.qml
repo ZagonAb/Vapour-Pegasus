@@ -1,3 +1,13 @@
+// Vapour Pegasus
+// Copyright (C) 2026 Gonzalo Abbate
+//
+// Inspired by Vapour (Playnite) by davidkgriggs, MIT License.
+// https://github.com/davidkgriggs/Vapour
+//
+// Licensed under Creative Commons
+// Attribution-NonCommercial-ShareAlike 4.0 International.
+//
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
 import QtQuick 2.15
 import QtMultimedia 5.15
 
@@ -9,7 +19,8 @@ Item {
     property bool isPlaying: false
     property bool isMuted: false
     property bool isFullscreen: false
-    property real volume: isMuted ? 0.0 : 0.5
+    property real baseVolume: 0.5
+    property real volume: isMuted ? 0.0 : baseVolume
 
     signal fullscreenChanged(bool fullscreen)
     signal muteStateChanged(bool muted)
@@ -102,11 +113,6 @@ Item {
 
     function toggleMute() {
         isMuted = !isMuted
-        if (isMuted) {
-            volume = 0.0
-        } else {
-            volume = 0.5
-        }
         muteStateChanged(isMuted)
     }
 

@@ -1,10 +1,26 @@
+// Vapour Pegasus
+// Copyright (C) 2026 Gonzalo Abbate
+//
+// Inspired by Vapour (Playnite) by davidkgriggs, MIT License.
+// https://github.com/davidkgriggs/Vapour
+//
+// Licensed under Creative Commons
+// Attribution-NonCommercial-ShareAlike 4.0 International.
+//
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
 import QtQuick 2.15
 import QtGraphicalEffects 1.15
 import "qrc:/qmlutils" as PegasusUtils
-import "utils.js" as Utils
+import "../utils.js" as Utils
+import "../components"
 
 Item {
     id: detailsView
+
+    readonly property string uiFont: themeRoot ? themeRoot.fontFamily : global.fonts.sans
+    readonly property int uiWeight: themeRoot ? themeRoot.fontWeightValue : Font.Normal
+    readonly property int uiWeightEmphasis: themeRoot ? themeRoot.fontWeightEmphasis : Font.Bold
+    readonly property real uiScaleSmall: themeRoot ? themeRoot.fontScaleSmall : 1.0
     anchors.fill: parent
     visible: false
     focus: visible
@@ -119,9 +135,9 @@ Item {
 
             Text {
                 text: currentGame ? currentGame.title : ""
-                font.pixelSize: vpx(48)
-                font.family: global.fonts.sans
-                font.bold: true
+                font.pixelSize: vpx(48 * (themeRoot ? themeRoot.fontScaleLarge : 1.0))
+                font.family: detailsView.uiFont
+                font.weight: detailsView.uiWeightEmphasis
                 color: "#FFFFFF"
                 wrapMode: Text.Wrap
                 width: detailsView.width
@@ -156,8 +172,9 @@ Item {
                 Text {
                     text: currentGame && Utils.getCollectionName(currentGame) ?
                     Utils.getCollectionName(currentGame) : ""
-                    font.pixelSize: vpx(16)
-                    font.family: global.fonts.sans
+                    font.pixelSize: vpx(16 * detailsView.uiScaleSmall)
+                    font.family: detailsView.uiFont
+                    font.weight: detailsView.uiWeight
                     color: "white"
                     anchors.verticalCenter: parent.verticalCenter
                     layer.enabled: true
@@ -194,7 +211,7 @@ Item {
                     Repeater {
                         model: ratingRow.fullStars
                         delegate: Image {
-                            source: "assets/icons/star1.png"
+                            source: "../assets/icons/star1.png"
                             width: vpx(20)
                             height: vpx(20)
                             fillMode: Image.PreserveAspectFit
@@ -216,7 +233,7 @@ Item {
                     Repeater {
                         model: ratingRow.hasHalfStar ? 1 : 0
                         delegate: Image {
-                            source: "assets/icons/star05.png"
+                            source: "../assets/icons/star05.png"
                             width: vpx(20)
                             height: vpx(20)
                             fillMode: Image.PreserveAspectFit
@@ -238,7 +255,7 @@ Item {
                     Repeater {
                         model: ratingRow.emptyStars
                         delegate: Image {
-                            source: "assets/icons/star0.png"
+                            source: "../assets/icons/star0.png"
                             width: vpx(20)
                             height: vpx(20)
                             fillMode: Image.PreserveAspectFit
@@ -292,7 +309,7 @@ Item {
                         playersRow.iconMap[playersRow.count] : []
 
                         delegate: Image {
-                            source: "assets/icons/" + modelData
+                            source: "../assets/icons/" + modelData
                             width: vpx(25)
                             height: vpx(25)
                             fillMode: Image.PreserveAspectFit
@@ -316,7 +333,7 @@ Item {
                         visible: playersRow.count > 8
 
                         Image {
-                            source: "assets/icons/3.svg"
+                            source: "../assets/icons/3.svg"
                             width: vpx(25)
                             height: vpx(25)
                             fillMode: Image.PreserveAspectFit
@@ -336,8 +353,9 @@ Item {
 
                         Text {
                             text: playersRow.count
-                            font.pixelSize: vpx(14)
-                            font.family: global.fonts.sans
+                            font.pixelSize: vpx(14 * detailsView.uiScaleSmall)
+                            font.family: detailsView.uiFont
+                            font.weight: detailsView.uiWeight
                             color: "#AAAAAA"
                             verticalAlignment: Text.AlignVCenter
                             height: parent.height
@@ -369,7 +387,7 @@ Item {
                     id: playButton
                     width: vpx(160)
                     height: vpx(50)
-                    color: currentButtonIndex === 0 && !videoFullscreen ? "#4a8ab5" : "#376f94"
+                    color: currentButtonIndex === 0 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 0 && !videoFullscreen ? vpx(3) : 0
@@ -391,7 +409,7 @@ Item {
 
                         Image {
                             id: playGameIcon
-                            source: "assets/icons/play-game.svg"
+                            source: "../assets/icons/play-game.svg"
                             width: vpx(20)
                             height: vpx(20)
                             fillMode: Image.PreserveAspectFit
@@ -411,9 +429,9 @@ Item {
 
                         Text {
                             text: "Play"
-                            font.pixelSize: vpx(18)
-                            font.family: global.fonts.sans
-                            font.bold: true
+                            font.pixelSize: vpx(18 * detailsView.uiScaleSmall)
+                            font.family: detailsView.uiFont
+                            font.weight: detailsView.uiWeightEmphasis
                             color: "#FFFFFF"
                             anchors.verticalCenter: parent.verticalCenter
                         }
@@ -436,7 +454,7 @@ Item {
                     id: favoriteButton
                     width: vpx(50)
                     height: vpx(50)
-                    color: currentButtonIndex === 5 && !videoFullscreen ? "#4a505a" : "#31383a"
+                    color: currentButtonIndex === 5 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 5 && !videoFullscreen ? vpx(3) : 0
@@ -454,7 +472,7 @@ Item {
 
                     Image {
                         id: favoriteIcon
-                        source: favoriteButton.isFavorite ? "assets/icons/favorite-yes.svg" : "assets/icons/favorite-no.svg"
+                        source: favoriteButton.isFavorite ? "../assets/icons/favorite-yes.svg" : "../assets/icons/favorite-no.svg"
                         width: vpx(24)
                         height: vpx(24)
                         fillMode: Image.PreserveAspectFit
@@ -488,7 +506,7 @@ Item {
                     id: pauseButton
                     width: vpx(50)
                     height: vpx(50)
-                    color: currentButtonIndex === 1 && !videoFullscreen ? "#4a505a" : "#31383a"
+                    color: currentButtonIndex === 1 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 1 && !videoFullscreen ? vpx(3) : 0
@@ -506,7 +524,7 @@ Item {
 
                     Image {
                         id: pauseVideoIcon
-                        source: pauseButton.isPlaying ? "assets/icons/pause-video.svg" : "assets/icons/play-video.svg"
+                        source: pauseButton.isPlaying ? "../assets/icons/pause-video.svg" : "../assets/icons/play-video.svg"
                         width: vpx(24)
                         height: vpx(24)
                         fillMode: Image.PreserveAspectFit
@@ -538,7 +556,7 @@ Item {
                     id: stopButton
                     width: vpx(50)
                     height: vpx(50)
-                    color: currentButtonIndex === 2 && !videoFullscreen ? "#4a505a" : "#31383a"
+                    color: currentButtonIndex === 2 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 2 && !videoFullscreen ? vpx(3) : 0
@@ -554,7 +572,7 @@ Item {
 
                     Image {
                         id: stopVideoIcon
-                        source: "assets/icons/stop-video.svg"
+                        source: "../assets/icons/stop-video.svg"
                         width: vpx(24)
                         height: vpx(24)
                         fillMode: Image.PreserveAspectFit
@@ -586,7 +604,7 @@ Item {
                     id: maximizeButton
                     width: vpx(50)
                     height: vpx(50)
-                    color: currentButtonIndex === 3 && !videoFullscreen ? "#4a505a" : "#31383a"
+                    color: currentButtonIndex === 3 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 3 && !videoFullscreen ? vpx(3) : 0
@@ -610,7 +628,7 @@ Item {
 
                     Image {
                         id: maximizeVideoIcon
-                        source: maximizeButton.isFullscreen ? "assets/icons/maximize-video.svg" : "assets/icons/full-video.svg"
+                        source: maximizeButton.isFullscreen ? "../assets/icons/maximize-video.svg" : "../assets/icons/full-video.svg"
                         width: vpx(24)
                         height: vpx(24)
                         fillMode: Image.PreserveAspectFit
@@ -642,7 +660,7 @@ Item {
                     id: muteButton
                     width: vpx(50)
                     height: vpx(50)
-                    color: currentButtonIndex === 4 && !videoFullscreen ? "#4a505a" : "#31383a"
+                    color: currentButtonIndex === 4 && !videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
                     radius: vpx(2)
 
                     border.width: currentButtonIndex === 4 && !videoFullscreen ? vpx(3) : 0
@@ -666,7 +684,7 @@ Item {
 
                     Image {
                         id: muteVideoIcon
-                        source: muteButton.isMuted ? "assets/icons/mute.svg" : "assets/icons/volume.svg"
+                        source: muteButton.isMuted ? "../assets/icons/mute.svg" : "../assets/icons/volume.svg"
                         width: vpx(24)
                         height: vpx(24)
                         fillMode: Image.PreserveAspectFit
@@ -738,7 +756,8 @@ Item {
                             wrapMode: Text.WordWrap
                             lineHeight: 1.5
                             font {
-                                family: global.fonts.sans
+                                family: detailsView.uiFont
+                                weight: detailsView.uiWeight
                                 pixelSize: vpx(15)
                             }
                             color: "#CCCCCC"
@@ -767,12 +786,14 @@ Item {
                     spacing: vpx(20)
 
                     InfoRow {
+                        themeRoot: detailsView.themeRoot
                         width: parent.width
                         label: "Time Played"
                         value: currentGame ? Utils.formatPlayTime(currentGame.playTime) : "Not Played"
                     }
 
                     InfoRow {
+                        themeRoot: detailsView.themeRoot
                         width: parent.width
                         label: "Play Count"
                         value: currentGame && currentGame.playCount > 0 ? currentGame.playCount.toString() : "0"
@@ -788,8 +809,9 @@ Item {
 
                             Text {
                                 text: currentGame ? Math.round(currentGame.rating * 100) + "%" : "0%"
-                                font.pixelSize: vpx(14)
-                                font.family: global.fonts.sans
+                                font.pixelSize: vpx(14 * detailsView.uiScaleSmall)
+                                font.family: detailsView.uiFont
+                                font.weight: detailsView.uiWeight
                                 color: "#9099a1"
                             }
 
@@ -801,7 +823,7 @@ Item {
                                 Rectangle {
                                     width: parent.width * (currentGame ? currentGame.rating : 0)
                                     height: parent.height
-                                    color: "#FFFFFF"
+                                    color: themeRoot ? themeRoot.accentColor : "#FFFFFF"
                                 }
                             }
                         }
@@ -825,12 +847,14 @@ Item {
                         spacing: vpx(20)
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Last Played"
                             value: currentGame ? Utils.formatDate(currentGame.lastPlayed) : "Never"
                         }
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Release Date"
                             value: currentGame ? Utils.formatDate(currentGame.release) : "Unknown"
@@ -855,6 +879,7 @@ Item {
                         spacing: vpx(20)
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Platforms"
                             value: currentGame ? Utils.getCollectionName(currentGame) : "Unknown"
@@ -862,6 +887,7 @@ Item {
                         }
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Genres"
                             value: currentGame ? (currentGame.genre || "Unknown") : "Unknown"
@@ -870,6 +896,7 @@ Item {
                         }
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Developers"
                             value: currentGame ? (currentGame.developer || "Unknown") : "Unknown"
@@ -878,6 +905,7 @@ Item {
                         }
 
                         InfoRow {
+                            themeRoot: detailsView.themeRoot
                             width: parent.width
                             label: "Publishers"
                             value: currentGame ? (currentGame.publisher || "Unknown") : "Unknown"
@@ -887,7 +915,6 @@ Item {
                     }
                 }
             }
-
         }
     }
 
@@ -909,7 +936,7 @@ Item {
         Rectangle {
             width: vpx(140)
             height: vpx(45)
-            color: currentButtonIndex === 0 && videoFullscreen ? "#4a8ab5" : "#376f94"
+            color: currentButtonIndex === 0 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 0 && videoFullscreen ? vpx(3) : 0
@@ -931,7 +958,7 @@ Item {
 
                 Image {
                     id: playGameIconFloat
-                    source: "assets/icons/play-game.svg"
+                    source: "../assets/icons/play-game.svg"
                     width: vpx(18)
                     height: vpx(18)
                     fillMode: Image.PreserveAspectFit
@@ -951,9 +978,9 @@ Item {
 
                 Text {
                     text: "Play"
-                    font.pixelSize: vpx(16)
-                    font.family: global.fonts.sans
-                    font.bold: true
+                    font.pixelSize: vpx(16 * detailsView.uiScaleSmall)
+                    font.family: detailsView.uiFont
+                    font.weight: detailsView.uiWeightEmphasis
                     color: "#FFFFFF"
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -975,7 +1002,7 @@ Item {
         Rectangle {
             width: vpx(45)
             height: vpx(45)
-            color: currentButtonIndex === 5 && videoFullscreen ? "#4a505a" : "#31383a"
+            color: currentButtonIndex === 5 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 5 && videoFullscreen ? vpx(3) : 0
@@ -993,7 +1020,7 @@ Item {
 
             Image {
                 id: favoriteIconFloat
-                source: parent.isFavorite ? "assets/icons/favorite-yes.svg" : "assets/icons/favorite-no.svg"
+                source: parent.isFavorite ? "../assets/icons/favorite-yes.svg" : "../assets/icons/favorite-no.svg"
                 width: vpx(22)
                 height: vpx(22)
                 fillMode: Image.PreserveAspectFit
@@ -1026,7 +1053,7 @@ Item {
         Rectangle {
             width: vpx(45)
             height: vpx(45)
-            color: currentButtonIndex === 1 && videoFullscreen ? "#4a505a" : "#31383a"
+            color: currentButtonIndex === 1 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 1 && videoFullscreen ? vpx(3) : 0
@@ -1044,7 +1071,7 @@ Item {
 
             Image {
                 id: pauseVideoIconFloat
-                source: parent.isPlaying ? "assets/icons/pause-video.svg" : "assets/icons/play-video.svg"
+                source: parent.isPlaying ? "../assets/icons/pause-video.svg" : "../assets/icons/play-video.svg"
                 width: vpx(22)
                 height: vpx(22)
                 fillMode: Image.PreserveAspectFit
@@ -1075,7 +1102,7 @@ Item {
         Rectangle {
             width: vpx(45)
             height: vpx(45)
-            color: currentButtonIndex === 2 && videoFullscreen ? "#4a505a" : "#31383a"
+            color: currentButtonIndex === 2 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 2 && videoFullscreen ? vpx(3) : 0
@@ -1091,7 +1118,7 @@ Item {
 
             Image {
                 id: stopVideoIconFloat
-                source: "assets/icons/stop-video.svg"
+                source: "../assets/icons/stop-video.svg"
                 width: vpx(22)
                 height: vpx(22)
                 fillMode: Image.PreserveAspectFit
@@ -1122,7 +1149,7 @@ Item {
         Rectangle {
             width: vpx(45)
             height: vpx(45)
-            color: currentButtonIndex === 3 && videoFullscreen ? "#4a505a" : "#31383a"
+            color: currentButtonIndex === 3 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 3 && videoFullscreen ? vpx(3) : 0
@@ -1146,7 +1173,7 @@ Item {
 
             Image {
                 id: maximizeVideoIconFloat
-                source: parent.isFullscreen ? "assets/icons/maximize-video.svg" : "assets/icons/full-video.svg"
+                source: parent.isFullscreen ? "../assets/icons/maximize-video.svg" : "../assets/icons/full-video.svg"
                 width: vpx(22)
                 height: vpx(22)
                 fillMode: Image.PreserveAspectFit
@@ -1177,7 +1204,7 @@ Item {
         Rectangle {
             width: vpx(45)
             height: vpx(45)
-            color: currentButtonIndex === 4 && videoFullscreen ? "#4a505a" : "#31383a"
+            color: currentButtonIndex === 4 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
             radius: vpx(2)
 
             border.width: currentButtonIndex === 4 && videoFullscreen ? vpx(3) : 0
@@ -1201,7 +1228,7 @@ Item {
 
             Image {
                 id: muteVideoIconFloat
-                source: parent.isMuted ? "assets/icons/mute.svg" : "assets/icons/volume.svg"
+                source: parent.isMuted ? "../assets/icons/mute.svg" : "../assets/icons/volume.svg"
                 width: vpx(22)
                 height: vpx(22)
                 fillMode: Image.PreserveAspectFit
@@ -1232,7 +1259,7 @@ Item {
     }
 
     Keys.onPressed: {
-        if (api.keys.isCancel(event) || event.key === Qt.Key_Escape) {
+        if ((themeRoot ? themeRoot.isCancelKey(event) : api.keys.isCancel(event)) || event.key === Qt.Key_Escape) {
             if (allowEscape) {
                 event.accepted = true
                 soundManager.playNavigation()
@@ -1241,11 +1268,11 @@ Item {
                 event.accepted = true
             }
         }
-        else if (api.keys.isAccept(event)) {
+        else if ((themeRoot ? themeRoot.isAcceptKey(event) : api.keys.isAccept(event))) {
             event.accepted = true
             soundManager.playNavigation()
 
-            switch(currentButtonIndex) {
+            switch (currentButtonIndex) {
                 case 0:
                     if (currentGame) {
                         Utils.launchGame(currentGame, api)

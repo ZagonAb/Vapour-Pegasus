@@ -12,8 +12,13 @@
 
 ## Resource Credits
 
+### Icons
+- Fluent UI System Icons | Microsoft | MIT
+Obtained via https://icon-sets.iconify.design/
+
 ### Audio
-- [Navigation Sound](https://freesound.org/s/571579/) | el_boss | CC0 |
+- [Navigation Sound](https://freesound.org/s/571579/) | el_boss | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Background Sound](https://freesound.org/s/332323/) | FoolBoyMedia | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Modified (trimmed/converted)
 
 ----
 
@@ -28,3 +33,6 @@ I'm a programming enthusiast and passionate about free software, with a special 
 [![Support on PayPal](https://img.shields.io/badge/PayPal-0070ba?style=for-the-badge)](https://paypal.me/ZagonAb)
 [![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/Gonzalo/donate)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-29abe0?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/zagonab)
+
+
+

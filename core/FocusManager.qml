@@ -1,3 +1,13 @@
+// Vapour Pegasus
+// Copyright (C) 2026 Gonzalo Abbate
+//
+// Inspired by Vapour (Playnite) by davidkgriggs, MIT License.
+// https://github.com/davidkgriggs/Vapour
+//
+// Licensed under Creative Commons
+// Attribution-NonCommercial-ShareAlike 4.0 International.
+//
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
 import QtQuick 2.15
 
 QtObject {
@@ -11,46 +21,54 @@ QtObject {
     property var gameGridView: null
     property var filterListView: null
     property var themeRoot: null
+    property var topBarItem: null
+    property string topBarReturn: "gameList"
 
     function setFocus(elementName) {
-            console.log("FocusManager: Setting focus to", elementName, "isGridViewMode:", themeRoot ? themeRoot.isGridViewMode : "no themeRoot")
+        if (elementName === "topBar" && currentFocus !== "topBar")
+            topBarReturn = (currentFocus === "filterSelector") ? "filterSelector" : "gameList"
             currentFocus = elementName
 
-            switch(elementName) {
+            switch (elementName) {
                 case "gameList":
                     var isGridMode = themeRoot ? themeRoot.isGridViewMode : false
 
                     if (isGridMode && gameGridView) {
-                        console.log("Setting focus to GridView")
                         gameGridView.forceActiveFocus()
                         if (gameListView) gameListView.focus = false
                     } else if (gameListView) {
-                        console.log("Setting focus to ListView")
                         gameListView.forceActiveFocus()
                         if (gameGridView) gameGridView.focus = false
                     }
                     if (filterListView) filterListView.focus = false
                         break
 
-            case "filterSelector":
-                if (filterListView) {
-                    console.log("Setting focus to filterListView")
-                    filterListView.forceActiveFocus()
-                    if (gameListView) gameListView.focus = false
-                        if (gameGridView) gameGridView.focus = false
-                }
-                break
+                case "filterSelector":
+                    if (filterListView) {
+                        filterListView.forceActiveFocus()
+                        if (gameListView) gameListView.focus = false
+                            if (gameGridView) gameGridView.focus = false
+                    }
+                    break
 
-            case "details":
-                if (detailsView) {
-                    console.log("Setting focus to detailsView")
-                    detailsView.forceActiveFocus()
-                    if (gameListView) gameListView.focus = false
-                        if (gameGridView) gameGridView.focus = false
-                            if (filterListView) filterListView.focus = false
-                }
-                break
-        }
+                case "topBar":
+                    if (topBarItem) {
+                        topBarItem.forceActiveFocus()
+                        if (gameListView) gameListView.focus = false
+                            if (gameGridView) gameGridView.focus = false
+                                if (filterListView) filterListView.focus = false
+                    }
+                    break
+
+                case "details":
+                    if (detailsView) {
+                        detailsView.forceActiveFocus()
+                        if (gameListView) gameListView.focus = false
+                            if (gameGridView) gameGridView.focus = false
+                                if (filterListView) filterListView.focus = false
+                    }
+                    break
+            }
     }
 
     function switchView(viewName) {
@@ -96,17 +114,16 @@ QtObject {
     function handleUp() {
         if (currentView === "home") {
             if (currentFocus === "filterSelector") {
-                setFocus("gameList")
+                var gridMode = themeRoot ? themeRoot.isGridViewMode : false
+                setFocus(gridMode ? "topBar" : "gameList")
+                return true
+            }
+            if (currentFocus === "gameList") {
+                setFocus("topBar")
                 return true
             }
         }
         return false
-    }
-
-    function enterCollectionsView() {
-    }
-
-    function exitCollectionsView() {
     }
 
     onGameListViewChanged: {
