@@ -2,7 +2,7 @@
 
 - A theme for pegasus-frontend
 
-- Inspired by the visual and navigation experience offered by the ![Vapour](https://github.com/davidkgriggs/Vapour/tree/main) theme for playnite.
+- Inspired by the visual and navigation experience offered by the ![Vapour](https://github.com/davidkgriggs/Vapour) theme for playnite.
 
 ![screen](https://github.com/ZagonAb/Vapour-Pegasus/blob/064d125c5a023702ae61d320a3b391d6fc55bcf5/.meta/screenshots/screen0.png)
 
