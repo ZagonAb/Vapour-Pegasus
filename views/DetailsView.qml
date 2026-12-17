@@ -35,6 +35,22 @@ Item {
     property bool videoHasStarted: false
     property bool currentGameFavorite: currentGame ? Utils.isFavorite(currentGame, api) : false
 
+    readonly property color accentBase: themeRoot ? themeRoot.accentColor : "#4A9FD8"
+    readonly property color onAccentColor: contrastColor(accentBase)
+    readonly property color onAccentIdleColor: contrastColor(Qt.darker(accentBase, 2.5))
+
+    function relativeLuminance(c) {
+        function lin(v) {
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
+    }
+
+    function contrastColor(bg) {
+        var whiteRatio = 1.05 / (relativeLuminance(bg) + 0.05)
+        return whiteRatio >= 3.0 ? "#FFFFFF" : "#111111"
+    }
+
     onCurrentGameChanged: {
         if (currentGame) {
             currentGameFavorite = Utils.isFavorite(currentGame, api)
@@ -393,6 +409,8 @@ Item {
                     border.width: currentButtonIndex === 0 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
 
+                    readonly property color iconColor: (currentButtonIndex === 0 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
+
                     property bool hovered: false
 
                     Behavior on color {
@@ -407,22 +425,37 @@ Item {
                         anchors.centerIn: parent
                         spacing: vpx(12)
 
-                        Image {
-                            id: playGameIcon
-                            source: "../assets/icons/play-game.svg"
+                        Item {
                             width: vpx(20)
                             height: vpx(20)
-                            fillMode: Image.PreserveAspectFit
                             anchors.verticalCenter: parent.verticalCenter
-                            asynchronous: true
-                            visible: status === Image.Ready
-                            mipmap: true
+                            visible: playGameIcon.status === Image.Ready
+
+                            Image {
+                                id: playGameIcon
+                                source: "../assets/icons/play-game.svg"
+                                anchors.fill: parent
+                                fillMode: Image.PreserveAspectFit
+                                asynchronous: true
+                                visible: false
+                                mipmap: true
+                            }
+
+                            ColorOverlay {
+                                anchors.fill: parent
+                                source: playGameIcon
+                                color: playButton.iconColor
+
+                                Behavior on color {
+                                    ColorAnimation { duration: 150 }
+                                }
+                            }
                         }
 
                         Text {
                             text: "▶"
                             font.pixelSize: vpx(18)
-                            color: "#FFFFFF"
+                            color: playButton.iconColor
                             anchors.verticalCenter: parent.verticalCenter
                             visible: playGameIcon.status !== Image.Ready
                         }
@@ -432,8 +465,12 @@ Item {
                             font.pixelSize: vpx(18 * detailsView.uiScaleSmall)
                             font.family: detailsView.uiFont
                             font.weight: detailsView.uiWeightEmphasis
-                            color: "#FFFFFF"
+                            color: playButton.iconColor
                             anchors.verticalCenter: parent.verticalCenter
+
+                            Behavior on color {
+                                ColorAnimation { duration: 150 }
+                            }
                         }
                     }
 
@@ -460,6 +497,8 @@ Item {
                     border.width: currentButtonIndex === 5 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
 
+                    readonly property color iconColor: (currentButtonIndex === 5 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
+
                     property bool isFavorite: detailsView.currentGameFavorite
 
                     Behavior on color {
@@ -478,14 +517,25 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
                         asynchronous: true
-                        visible: status === Image.Ready
+                        visible: false
                         mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: favoriteIcon
+                        source: favoriteIcon
+                        color: favoriteButton.iconColor
+                        visible: favoriteIcon.status === Image.Ready
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
                     }
 
                     Text {
                         text: favoriteButton.isFavorite ? "★" : "☆"
                         font.pixelSize: vpx(22)
-                        color: "#FFFFFF"
+                        color: favoriteButton.iconColor
                         anchors.centerIn: parent
                         visible: favoriteIcon.status !== Image.Ready
                     }
@@ -512,6 +562,8 @@ Item {
                     border.width: currentButtonIndex === 1 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
 
+                    readonly property color iconColor: (currentButtonIndex === 1 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
+
                     property bool isPlaying: themeRoot ? themeRoot.videoOverlay.isPlaying : false
 
                     Behavior on color {
@@ -530,14 +582,25 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
                         asynchronous: true
-                        visible: status === Image.Ready
+                        visible: false
                         mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: pauseVideoIcon
+                        source: pauseVideoIcon
+                        color: pauseButton.iconColor
+                        visible: pauseVideoIcon.status === Image.Ready
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
                     }
 
                     Text {
                         text: pauseButton.isPlaying ? "⏸" : "▶"
                         font.pixelSize: vpx(22)
-                        color: "#FFFFFF"
+                        color: pauseButton.iconColor
                         anchors.centerIn: parent
                         visible: pauseVideoIcon.status !== Image.Ready
                     }
@@ -562,6 +625,8 @@ Item {
                     border.width: currentButtonIndex === 2 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
 
+                    readonly property color iconColor: (currentButtonIndex === 2 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
+
                     Behavior on color {
                         ColorAnimation { duration: 150 }
                     }
@@ -578,14 +643,25 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
                         asynchronous: true
-                        visible: status === Image.Ready
+                        visible: false
                         mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: stopVideoIcon
+                        source: stopVideoIcon
+                        color: stopButton.iconColor
+                        visible: stopVideoIcon.status === Image.Ready
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
                     }
 
                     Text {
                         text: "⏹"
                         font.pixelSize: vpx(22)
-                        color: "#FFFFFF"
+                        color: stopButton.iconColor
                         anchors.centerIn: parent
                         visible: stopVideoIcon.status !== Image.Ready
                     }
@@ -609,6 +685,8 @@ Item {
 
                     border.width: currentButtonIndex === 3 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
+
+                    readonly property color iconColor: (currentButtonIndex === 3 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
                     opacity: videoHasStarted ? 1.0 : 0.3
 
@@ -634,14 +712,25 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
                         asynchronous: true
-                        visible: status === Image.Ready
+                        visible: false
                         mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: maximizeVideoIcon
+                        source: maximizeVideoIcon
+                        color: maximizeButton.iconColor
+                        visible: maximizeVideoIcon.status === Image.Ready
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
                     }
 
                     Text {
                         text: "⛶"
                         font.pixelSize: vpx(22)
-                        color: "#FFFFFF"
+                        color: maximizeButton.iconColor
                         anchors.centerIn: parent
                         visible: maximizeVideoIcon.status !== Image.Ready
                     }
@@ -665,6 +754,8 @@ Item {
 
                     border.width: currentButtonIndex === 4 && !videoFullscreen ? vpx(3) : 0
                     border.color: "#FFFFFF"
+
+                    readonly property color iconColor: (currentButtonIndex === 4 && !videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
                     opacity: videoHasStarted ? 1.0 : 0.3
 
@@ -690,14 +781,25 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
                         asynchronous: true
-                        visible: status === Image.Ready
+                        visible: false
                         mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: muteVideoIcon
+                        source: muteVideoIcon
+                        color: muteButton.iconColor
+                        visible: muteVideoIcon.status === Image.Ready
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
                     }
 
                     Text {
                         text: muteButton.isMuted ? "🔇" : "🔊"
                         font.pixelSize: vpx(20)
-                        color: "#FFFFFF"
+                        color: muteButton.iconColor
                         anchors.centerIn: parent
                         visible: muteVideoIcon.status !== Image.Ready
                     }
@@ -935,6 +1037,7 @@ Item {
         }
 
         Rectangle {
+            id: playButtonFloat
             width: vpx(140)
             height: vpx(45)
             color: currentButtonIndex === 0 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -942,6 +1045,8 @@ Item {
 
             border.width: currentButtonIndex === 0 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 0 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             property bool hovered: false
 
@@ -957,22 +1062,37 @@ Item {
                 anchors.centerIn: parent
                 spacing: vpx(10)
 
-                Image {
-                    id: playGameIconFloat
-                    source: "../assets/icons/play-game.svg"
+                Item {
                     width: vpx(18)
                     height: vpx(18)
-                    fillMode: Image.PreserveAspectFit
                     anchors.verticalCenter: parent.verticalCenter
-                    asynchronous: true
-                    visible: status === Image.Ready
-                    mipmap: true
+                    visible: playGameIconFloat.status === Image.Ready
+
+                    Image {
+                        id: playGameIconFloat
+                        source: "../assets/icons/play-game.svg"
+                        anchors.fill: parent
+                        fillMode: Image.PreserveAspectFit
+                        asynchronous: true
+                        visible: false
+                        mipmap: true
+                    }
+
+                    ColorOverlay {
+                        anchors.fill: parent
+                        source: playGameIconFloat
+                        color: playButtonFloat.iconColor
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
+                    }
                 }
 
                 Text {
                     text: "▶"
                     font.pixelSize: vpx(16)
-                    color: "#FFFFFF"
+                    color: playButtonFloat.iconColor
                     anchors.verticalCenter: parent.verticalCenter
                     visible: playGameIconFloat.status !== Image.Ready
                 }
@@ -982,8 +1102,12 @@ Item {
                     font.pixelSize: vpx(16 * detailsView.uiScaleSmall)
                     font.family: detailsView.uiFont
                     font.weight: detailsView.uiWeightEmphasis
-                    color: "#FFFFFF"
+                    color: playButtonFloat.iconColor
                     anchors.verticalCenter: parent.verticalCenter
+
+                    Behavior on color {
+                        ColorAnimation { duration: 150 }
+                    }
                 }
             }
 
@@ -1001,6 +1125,7 @@ Item {
         }
 
         Rectangle {
+            id: favoriteButtonFloat
             width: vpx(45)
             height: vpx(45)
             color: currentButtonIndex === 5 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -1008,6 +1133,8 @@ Item {
 
             border.width: currentButtonIndex === 5 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 5 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             property bool isFavorite: detailsView.currentGameFavorite
 
@@ -1027,14 +1154,25 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 anchors.centerIn: parent
                 asynchronous: true
-                visible: status === Image.Ready
+                visible: false
                 mipmap: true
+            }
+
+            ColorOverlay {
+                anchors.fill: favoriteIconFloat
+                source: favoriteIconFloat
+                color: favoriteButtonFloat.iconColor
+                visible: favoriteIconFloat.status === Image.Ready
+
+                Behavior on color {
+                    ColorAnimation { duration: 150 }
+                }
             }
 
             Text {
                 text: parent.isFavorite ? "★" : "☆"
                 font.pixelSize: vpx(20)
-                color: "#FFFFFF"
+                color: favoriteButtonFloat.iconColor
                 anchors.centerIn: parent
                 visible: favoriteIconFloat.status !== Image.Ready
             }
@@ -1052,6 +1190,7 @@ Item {
         }
 
         Rectangle {
+            id: pauseButtonFloat
             width: vpx(45)
             height: vpx(45)
             color: currentButtonIndex === 1 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -1059,6 +1198,8 @@ Item {
 
             border.width: currentButtonIndex === 1 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 1 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             property bool isPlaying: themeRoot ? themeRoot.videoOverlay.isPlaying : false
 
@@ -1078,14 +1219,25 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 anchors.centerIn: parent
                 asynchronous: true
-                visible: status === Image.Ready
+                visible: false
                 mipmap: true
+            }
+
+            ColorOverlay {
+                anchors.fill: pauseVideoIconFloat
+                source: pauseVideoIconFloat
+                color: pauseButtonFloat.iconColor
+                visible: pauseVideoIconFloat.status === Image.Ready
+
+                Behavior on color {
+                    ColorAnimation { duration: 150 }
+                }
             }
 
             Text {
                 text: parent.isPlaying ? "⏸" : "▶"
                 font.pixelSize: vpx(20)
-                color: "#FFFFFF"
+                color: pauseButtonFloat.iconColor
                 anchors.centerIn: parent
                 visible: pauseVideoIconFloat.status !== Image.Ready
             }
@@ -1101,6 +1253,7 @@ Item {
         }
 
         Rectangle {
+            id: stopButtonFloat
             width: vpx(45)
             height: vpx(45)
             color: currentButtonIndex === 2 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -1108,6 +1261,8 @@ Item {
 
             border.width: currentButtonIndex === 2 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 2 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             Behavior on color {
                 ColorAnimation { duration: 150 }
@@ -1125,14 +1280,25 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 anchors.centerIn: parent
                 asynchronous: true
-                visible: status === Image.Ready
+                visible: false
                 mipmap: true
+            }
+
+            ColorOverlay {
+                anchors.fill: stopVideoIconFloat
+                source: stopVideoIconFloat
+                color: stopButtonFloat.iconColor
+                visible: stopVideoIconFloat.status === Image.Ready
+
+                Behavior on color {
+                    ColorAnimation { duration: 150 }
+                }
             }
 
             Text {
                 text: "⏹"
                 font.pixelSize: vpx(20)
-                color: "#FFFFFF"
+                color: stopButtonFloat.iconColor
                 anchors.centerIn: parent
                 visible: stopVideoIconFloat.status !== Image.Ready
             }
@@ -1148,6 +1314,7 @@ Item {
         }
 
         Rectangle {
+            id: maximizeButtonFloat
             width: vpx(45)
             height: vpx(45)
             color: currentButtonIndex === 3 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -1155,6 +1322,8 @@ Item {
 
             border.width: currentButtonIndex === 3 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 3 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             opacity: videoHasStarted ? 1.0 : 0.3
 
@@ -1180,14 +1349,25 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 anchors.centerIn: parent
                 asynchronous: true
-                visible: status === Image.Ready
+                visible: false
                 mipmap: true
+            }
+
+            ColorOverlay {
+                anchors.fill: maximizeVideoIconFloat
+                source: maximizeVideoIconFloat
+                color: maximizeButtonFloat.iconColor
+                visible: maximizeVideoIconFloat.status === Image.Ready
+
+                Behavior on color {
+                    ColorAnimation { duration: 150 }
+                }
             }
 
             Text {
                 text: "⛶"
                 font.pixelSize: vpx(20)
-                color: "#FFFFFF"
+                color: maximizeButtonFloat.iconColor
                 anchors.centerIn: parent
                 visible: maximizeVideoIconFloat.status !== Image.Ready
             }
@@ -1203,6 +1383,7 @@ Item {
         }
 
         Rectangle {
+            id: muteButtonFloat
             width: vpx(45)
             height: vpx(45)
             color: currentButtonIndex === 4 && videoFullscreen ? themeRoot.accentColor : Qt.darker(themeRoot.accentColor, 2.5)
@@ -1210,6 +1391,8 @@ Item {
 
             border.width: currentButtonIndex === 4 && videoFullscreen ? vpx(3) : 0
             border.color: "#FFFFFF"
+
+            readonly property color iconColor: (currentButtonIndex === 4 && videoFullscreen) ? detailsView.onAccentColor : detailsView.onAccentIdleColor
 
             opacity: videoHasStarted ? 1.0 : 0.3
 
@@ -1235,14 +1418,25 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 anchors.centerIn: parent
                 asynchronous: true
-                visible: status === Image.Ready
+                visible: false
                 mipmap: true
+            }
+
+            ColorOverlay {
+                anchors.fill: muteVideoIconFloat
+                source: muteVideoIconFloat
+                color: muteButtonFloat.iconColor
+                visible: muteVideoIconFloat.status === Image.Ready
+
+                Behavior on color {
+                    ColorAnimation { duration: 150 }
+                }
             }
 
             Text {
                 text: parent.isMuted ? "🔇" : "🔊"
                 font.pixelSize: vpx(18)
-                color: "#FFFFFF"
+                color: muteButtonFloat.iconColor
                 anchors.centerIn: parent
                 visible: muteVideoIconFloat.status !== Image.Ready
             }
