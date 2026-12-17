@@ -721,7 +721,8 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.top: leftColumn.bottom
-            anchors.topMargin: vpx(50)
+            anchors.topMargin: vpx(40)
+            anchors.bottomMargin: vpx(24)
             anchors.leftMargin: vpx(80)
             anchors.rightMargin: vpx(80)
             opacity: videoFullscreen ? 0 : 1
@@ -734,9 +735,9 @@ Item {
             Item {
                 id: scrollContainer
                 anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
                 width: parent.width * 0.5 - vpx(20)
-                height: vpx(250)
                 clip: true
 
                 PegasusUtils.AutoScroll {
@@ -771,8 +772,8 @@ Item {
                 anchors {
                     left: scrollContainer.right
                     leftMargin: vpx(80)
-                    top: scrollContainer.top
-                    bottom: scrollContainer.bottom
+                    top: parent.top
+                    bottom: parent.bottom
                     right: parent.right
                 }
 
@@ -876,7 +877,7 @@ Item {
                     Column {
                         id: detailsInfoRight
                         width: vpx(180)
-                        spacing: vpx(20)
+                        spacing: vpx(14)
 
                         InfoRow {
                             themeRoot: detailsView.themeRoot
